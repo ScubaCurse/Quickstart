@@ -17,16 +17,20 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import com.pedropathing.paths.Path;
 
 @Autonomous
-public class ExampleAuto extends OpMode {
+public class OneTipHive extends OpMode {
     private Follower follower;
     private Shoot shoot;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose start = poseFactory.of(58.7637, 8, -90);
-    private final Pose park = poseFactory.of(10.4915, 95.3268, 0);
-    private final Pose parkControl1 = poseFactory.of(19.0665, 35.95, 0);
+
+    private final Pose start = poseFactory.of(58.7637, 8, 90);
+    private final Pose park = poseFactory.of(11.201, 116.7897, -90);
+    private final Pose parkControl1 = poseFactory.of(80.2622, 12.8907, 0);
+    private final Pose parkControl2 = poseFactory.of(65.5835, 140.7905, 0);
+    private final Pose parkControl3 = poseFactory.of(90.9624, 117.4487, 0);
+
     public Path park() {
-        return Paths.curve(start, parkControl1, park).linear(start, park);
+        return Paths.curve(start, parkControl1, parkControl2, parkControl3, park).constant(park);
     }
 
     public Command autoRoutine() {

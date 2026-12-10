@@ -44,8 +44,7 @@ public class TwoPlayer extends LinearOpMode {
         OpMode.blackboard.putIfAbsent("pose", new Pose(0.0, 0.0, 0.0));
 
         // Restore coordinates from auto
-        Object value = OpMode.blackboard.get("pose");
-        Pose pose = (Pose) value;
+        Pose pose = (Pose) OpMode.blackboard.get("pose");
         follower.setPose(pose);
 
         while (opModeIsActive()) {

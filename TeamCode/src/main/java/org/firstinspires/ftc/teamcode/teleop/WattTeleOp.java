@@ -32,10 +32,10 @@ public class WattTeleOp extends OpMode
     //Turret
     private Servo turret;
 
-    private final double goalCloseSideX = 60;
-    private final double goalCloseSideY = 48;
-    private final double goalFarSideX = 60;
-    private final double goalFarSideY = 96;
+    private final double goalCloseSideX = 58;
+    private final double goalCloseSideY = 50.9;
+    private final double goalFarSideX = 58;
+    private final double goalFarSideY = 89.9;
 
     public double adjustment = 0;
 
@@ -59,8 +59,8 @@ public class WattTeleOp extends OpMode
     private Servo gate;
 
     // Lookup table: distance to goal (in) for hood position and flywheel velocity
-    private final double[] tableDistance = {8, 12, 24, 36, 40};
-    private final double[] tableVelocity = {700,  800, 900, 1000, 1100};
+    private final double[] tableDistance = {8, 12, 24, 36, 40}; // inches
+    private final double[] tableVelocity = {700,  800, 925, 1000, 1030}; //tps
 
     private boolean lastDpadUp = false;
     private boolean lastDpadDown = false;
@@ -70,7 +70,8 @@ public class WattTeleOp extends OpMode
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        follower.setPose(new Pose(60, 16/2, Math.toRadians(90))); //length is 16 in, width is 12.4 in, the robots dimensions
+        //follower.setPose((Pose) blackboard.get("pose")); //length is 16 in, width is 12.4 in, the robots dimensions
+        follower.setPose(new Pose(58.8, 8, Math.toRadians(90.0)));
 
         turret = hardwareMap.get(Servo.class, "turret");
         turret.setDirection(Servo.Direction.FORWARD);
@@ -107,10 +108,14 @@ public class WattTeleOp extends OpMode
         if (gamepad1.a) isCloseGoal = true;
         else if (gamepad1.b) isCloseGoal = false;
 
-        track(isCloseGoal,false);
-        optimalHoodControl(isCloseGoal);
+        //track(isCloseGoal,false);
+        //optimalHoodControl(isCloseGoal);
+        hood.setPosition(0.12);
 
         shooterIntakeControls();
+        telemetry.addData("Robot Position", follower.pose());
+        telemetry.addData("Heading Deg", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Servo Angle", turret.getPosition());
     }
 
     public void shooterIntakeControls()
@@ -181,8 +186,8 @@ public class WattTeleOp extends OpMode
     {
 
         double unwrappedAngle = Math.toDegrees(angle(isClose, SOTM) - follower.pose().heading()); //to correct for heading offset
-        double targetAngle = Range.clip(AngleUnit.normalizeDegrees(unwrappedAngle), -355/4.0, 355/4.0);  //wrap turret angle then clamps it turret limits
-        double cmd = (targetAngle*2 + 355/2.0)/(355); //angle is multiplied by two to translate to servo limits, +177.5 so forward = servo middle
+        double targetAngle = Range.clip(unwrappedAngle, -355/2.0, 355/2.0);  //wrap turret angle then clamps it turret limits
+        double cmd = (targetAngle*2)/(355); //angle is multiplied by two to translate to servo limits, +177.5 so forward = servo middle
         cmd = Range.clip(cmd, 0, 1);  // replace 0, 1 with measured safe limits
 
         if (gamepad1.x)

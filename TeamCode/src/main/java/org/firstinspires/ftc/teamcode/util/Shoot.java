@@ -28,10 +28,10 @@ public class Shoot {
         return Command.build()
                 .setStart(timer::reset)
                 .setExecute(() -> {
-                    turret.setHood(0.1);
+                    turret.setHood(0.12);
                     flywheel.setVelocity(target);
-                    if (timer.seconds() >= seconds - (seconds - 1)) {
-                        intake.setPower(0.85);
+                    if (timer.seconds() >= 2) {
+                        intake.setPower(0.75);
                     }
                 })
                 .setDone(() -> timer.seconds() >= seconds)

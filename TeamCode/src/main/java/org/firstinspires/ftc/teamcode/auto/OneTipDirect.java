@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
@@ -34,7 +34,7 @@ public class OneTipDirect extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                shoot.shootForTime(1000,5),
+                shoot.shootForTime(1065,5),
                 follow(follower, park())
         );
     }
@@ -53,6 +53,11 @@ public class OneTipDirect extends LinearOpMode {
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
+
+            // Poses resets itself every time the OpMode stops, so a check is required.
+            if (follower.pose().x() != 0 && follower.pose().y() != 0 && follower.pose().heading() != 0) {
+                blackboard.put("pose", follower.pose());
+            }
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());

@@ -85,10 +85,14 @@ public class StockTeleOp extends OpMode
     @Override
     public void loop()
     {
+        if (gamepad1.x) {
+            // On the fly Pose creation, we don't recommend this for Autonomous. Only accepts radians for heading
+            //follower.setPose(new Pose(8, 12.4/2, Math.toRadians(90))); // overrides our pose
+        }
         DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y / 2,
-                -gamepad1.left_stick_x / 2,
-                -gamepad1.right_stick_x / 2,
+                -gamepad1.left_stick_y,
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x /2,
                 follower.pose().heading()
         );
         ManualDrive.driveOrHold(follower, powers);

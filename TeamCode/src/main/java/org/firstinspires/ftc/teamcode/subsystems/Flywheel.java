@@ -18,7 +18,7 @@ public class Flywheel {
     }
 
     public void setVelocity(double velocity) {
-        shooter.setVelocity(velocity);
+        shooter.setVelocity(-velocity);
     }
 
     public void stop() {

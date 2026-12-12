@@ -70,7 +70,7 @@ public class TurretOpMode extends OpMode {
             turretOn = false;
         }
         if (turretOn) {
-            turret.setAngle(angleInRad);
+            turret.setHood(angleInRad);
         }
 
         // shooting

@@ -16,7 +16,7 @@ public class Intake {
     }
 
     public void setPower(double power) {
-        intake.setPower(power);
+        intake.setPower(-power);
     }
 
     public void stop() {

@@ -8,11 +8,11 @@ public class Turret {
     private Vision vision;
 
     public Turret(HardwareMap hardwareMap) {
-        servo = hardwareMap.get(Servo.class, "servo");
+        servo = hardwareMap.get(Servo.class, "turret");
         servo.setDirection(Servo.Direction.FORWARD);
     }
 
-    public void setAngle(double angle) {
-        servo.setPosition(angle); // Figure out how to use Pedro Pathing to find angle
+    public void setAngle(double targetAngle) {
+        servo.setPosition(targetAngle *  2); // Figure out how to use Pedro Pathing to find angle
     }
 }

@@ -6,40 +6,26 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Flywheel {
 
-    private final DcMotorEx shooterLeft;
-    private final DcMotorEx shooterRight;
+    private final DcMotorEx shooter;
 
     public Flywheel(HardwareMap hardwareMap) {
 
-        shooterLeft = hardwareMap.get(DcMotorEx.class, "shooterLeft");
-        shooterRight = hardwareMap.get(DcMotorEx.class, "shooterRight");
+        shooter = hardwareMap.get(DcMotorEx.class, "shooter1");
 
-        shooterLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
-        shooterRight.setDirection(DcMotor.Direction.REVERSE);
+        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         stop();
     }
 
     public void setVelocity(double velocity) {
-        shooterLeft.setVelocity(velocity);
-        shooterRight.setVelocity(velocity);
+        shooter.setVelocity(velocity);
     }
 
     public void stop() {
         setVelocity(0);
     }
 
-    public double getLeftVelocity() {
-        return shooterLeft.getVelocity();
-    }
-
-    public double getRightVelocity() {
-        return shooterRight.getVelocity();
-    }
-
-    public double getAverageVelocity() {
-        return (getLeftVelocity() + getRightVelocity()) / 2.0;
+    public double getVelocity() {
+        return shooter.getVelocity();
     }
 }

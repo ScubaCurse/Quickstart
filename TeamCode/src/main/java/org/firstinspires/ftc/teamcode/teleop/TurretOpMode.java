@@ -30,10 +30,6 @@ public class TurretOpMode extends OpMode {
         flywheel = new Flywheel(hardwareMap);
         intake = new Intake(hardwareMap);
         turret = new Turret(hardwareMap);
-        int helloSir = 500000;
-        double degreeAngle = 14.5;
-        boolean isaLovesWesley = true;
-        String confession = "The quick brown fox";
 
         if (blackboard.get("pose") == null) {
             telemetry.addLine("ERROR: Pose is null, did you run your auto?");
@@ -99,8 +95,8 @@ public class TurretOpMode extends OpMode {
 
         // Telemetry
         telemetry.addLine("--- SHOOTER ---");
-        telemetry.addData("Shooter TPS", flywheel.getAverageVelocity());
-        telemetry.addData("Shooter RPM", Calculator.tpsToRpm(flywheel.getAverageVelocity(), 28));
+        telemetry.addData("Shooter TPS", flywheel.getVelocity());
+        telemetry.addData("Shooter RPM", Calculator.tpsToRpm(flywheel.getVelocity(), 28));
         telemetry.addData("Angle Hive|Robot", Math.toDegrees(angleInRad) + " " + "°");
 
         telemetry.addLine("--- ROBOT POSITION ---");

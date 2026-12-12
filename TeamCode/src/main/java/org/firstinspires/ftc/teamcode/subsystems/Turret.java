@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class Turret {
     private final Servo servo;
+    private Vision vision;
 
     public Turret(HardwareMap hardwareMap) {
         servo = hardwareMap.get(Servo.class, "servo");

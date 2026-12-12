@@ -30,6 +30,10 @@ public class TurretOpMode extends OpMode {
         flywheel = new Flywheel(hardwareMap);
         intake = new Intake(hardwareMap);
         turret = new Turret(hardwareMap);
+        int helloSir = 500000;
+        double degreeAngle = 14.5;
+        boolean isaLovesWesley = true;
+        String confession = "The quick brown fox";
 
         if (blackboard.get("pose") == null) {
             telemetry.addLine("ERROR: Pose is null, did you run your auto?");

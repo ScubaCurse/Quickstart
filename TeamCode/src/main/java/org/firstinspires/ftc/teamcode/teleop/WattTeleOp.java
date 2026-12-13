@@ -71,7 +71,7 @@ public class WattTeleOp extends OpMode
     public void init() {
         follower = Constants.create(hardwareMap);
         //follower.setPose((Pose) blackboard.get("pose")); //length is 16 in, width is 12.4 in, the robots dimensions
-        follower.setPose(new Pose(58.8, 8, Math.toRadians(90.0)));
+        follower.setPose(new Pose(58.8, 8, Math.toRadians(0.0)));
 
         turret = hardwareMap.get(Servo.class, "turret");
         turret.setDirection(Servo.Direction.FORWARD);
@@ -108,8 +108,8 @@ public class WattTeleOp extends OpMode
         if (gamepad1.a) isCloseGoal = true;
         else if (gamepad1.b) isCloseGoal = false;
 
-        //track(isCloseGoal,false);
-        //optimalHoodControl(isCloseGoal);
+        track(isCloseGoal,false);
+        optimalHoodControl(isCloseGoal);
         hood.setPosition(0.12);
 
         shooterIntakeControls();

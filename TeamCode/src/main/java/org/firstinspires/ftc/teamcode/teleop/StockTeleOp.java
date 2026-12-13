@@ -47,7 +47,7 @@ public class StockTeleOp extends OpMode
 
     private Intake intake;
 
-    private Servo gate;
+    //private Servo gate;
 
     // Lookup table: distance to goal (in) for hood position and flywheel velocity
     private final double[] tableDistance = {8, 12, 24, 36, 40}; // inches
@@ -68,8 +68,8 @@ public class StockTeleOp extends OpMode
         turret.setDirection(Servo.Direction.FORWARD);
         hood = hardwareMap.get(Servo.class, "hood");
         hood.setDirection(Servo.Direction.FORWARD);
-        gate = hardwareMap.get(Servo.class, "gate");
-        gate.setDirection(Servo.Direction.FORWARD);
+        //gate = hardwareMap.get(Servo.class, "gate");
+        //gate.setDirection(Servo.Direction.FORWARD);
 
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
@@ -118,11 +118,11 @@ public class StockTeleOp extends OpMode
         if (gamepad1.left_trigger > 0.25)
         {
             intake.setPower(1);
-            gate.setPosition(0.35);
+            //gate.setPosition(0.35);
         }
         else {
             intake.setPower(0);
-            gate.setPosition(0.35);
+            //gate.setPosition(0.35);
         }
         if (gamepad1.right_bumper)
         {
@@ -130,19 +130,25 @@ public class StockTeleOp extends OpMode
             if (gamepad1.right_trigger > 0.25)
             {
                 intake.setPower(0.85);
-                gate.setPosition(0);
+                //gate.setPosition(0);
             }
             else
             {
                 intake.setPower(0);
-                gate.setPosition(0.35);
+                //gate.setPosition(0.35);
             }
+        }
+        else if (gamepad1.left_bumper)
+        {
+            flywheel.setVelocity(-1000);
+            intake.setPower(-1);
         }
         else
         {
             flywheel.setVelocity(0);
-            gate.setPosition(0.35);
+            //gate.setPosition(0.35);
         }
+
 
         /*
         if (gamepad1.dpad_up && !lastDpadUp)     adjustment += 50;
